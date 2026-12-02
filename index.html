@@ -116,7 +116,12 @@ button{transition:opacity .2s}button:hover{opacity:.85}
 <h2 style="margin: 0; font-size: clamp(38px, 5.4vw, 80px); font-weight: 900; line-height: 1.12">펼치면 내 자리,<br>접으면 가방으로.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.7; max-width: 560px">doroom은 책상 위를 ‘두르는’ 칸막이입니다. 두꺼운 PET 펠트 한 장이 접혀 스스로 서고, 다 쓰면 한 손에 들고 다음 자리로 갑니다.</p>
 </div>
-<video src="reel.mp4" poster="reel-poster.jpg" autoplay muted loop playsinline aria-label="doroom 소개 영상: 선이 펼쳐져 자리를 두르는 모습" style="width: clamp(220px, 26vw, 360px); aspect-ratio: 9 / 16; border-radius: 16px; display: block; flex: 0 1 auto; background: #231815; object-fit: cover"></video>
+<svg id="unfold" viewBox="0 0 600 600" role="img" aria-label="doroom이 펼쳐져 자리를 두르는 모습" style="width: clamp(240px, 32vw, 440px); height: auto; aspect-ratio: 1; display: block; flex: 0 1 auto; overflow: visible">
+<path id="uf-gl" d="M 19.5 380 A 73.5 73.5 0 0 0 166.5 380" fill="none" stroke="#C9CACA" stroke-width="26" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>
+<path id="uf-gr" d="M 433.5 380 A 73.5 73.5 0 0 0 580.5 380" fill="none" stroke="#C9CACA" stroke-width="26" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>
+<path id="uf-arch" d="M 90 380 L 510 380" fill="none" stroke="#231815" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="uf-dot" cx="300" cy="352" r="19" fill="#F4EFE7" opacity="0"/>
+</svg>
 
 </div>
 </section>
@@ -270,5 +275,29 @@ button{transition:opacity .2s}button:hover{opacity:.85}
 
 </div>
 <script>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){for(const v of document.querySelectorAll('video')){v.removeAttribute('autoplay');v.pause();v.controls=true}}}catch(e){}}</script>
+<script>{
+const arch=document.getElementById('uf-arch'),dot=document.getElementById('uf-dot'),gl=document.getElementById('uf-gl'),gr=document.getElementById('uf-gr'),svg=document.getElementById('unfold');
+if(arch){
+const L=420,CX=300,BASE=380,N=60,CYCLE=6.4;
+const cl=x=>Math.max(0,Math.min(1,x)),io=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},out=t=>1-Math.pow(1-cl(t),3);
+function archPath(g){const k=g*Math.PI/L;let d='';const ye=k<1e-6?0:(1-Math.cos(k*L/2))/k;
+for(let i=0;i<=N;i++){const s=-L/2+L*i/N;let x=s,y=0;if(k>=1e-6){x=Math.sin(k*s)/k;y=(1-Math.cos(k*s))/k}
+d+=(i?' L ':'M ')+(CX+x).toFixed(1)+' '+(BASE+y-ye).toFixed(1)}return d}
+function frame(t){
+ const open=t<3.2?io(t/1.6):io(1-(t-4.4)/1.6);            // unfold 0-1.6s, hold, fold 4.4-6.0s
+ arch.setAttribute('d',archPath(t<3.2?open:(t<4.4?1:open)));
+ const dv=t<4.4?out((t-1.2)/0.8):1-out((t-4.0)/0.5);       // dot drops in, leaves before folding
+ dot.setAttribute('opacity',dv.toFixed(3));dot.setAttribute('cy',(352-120*(1-dv)).toFixed(1));
+ const gv=t<4.4?out((t-1.6)/1.0):1-out((t-3.9)/0.6);       // gray halves draw on, then retract
+ for(const g of [gl,gr]){g.setAttribute('stroke-dashoffset',(1-gv).toFixed(3));g.setAttribute('opacity',gv>0.02?'1':'0')}
+}
+let reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+if(reduce){frame(2.8)}else{
+ let start=null,visible=true,raf=0;
+ const loop=ts=>{if(start===null)start=ts;frame(((ts-start)/1000)%CYCLE);raf=requestAnimationFrame(loop)};
+ try{new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!visible){visible=true;start=null;raf=requestAnimationFrame(loop)}else if(!e.isIntersecting&&visible){visible=false;cancelAnimationFrame(raf)}}}).observe(svg)}catch(e){}
+ raf=requestAnimationFrame(loop);
+}}
+}</script>
 </body>
 </html>
