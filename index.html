@@ -377,7 +377,7 @@ function show(k){i=k;const c=sws[k].dataset.c;
   if(!reduce){im.style.transition='opacity .9s ease, transform 4.2s ease-out';im.style.transform=on?'scale(1.06)':'scale(1)'}}}
 function tick(ts){if(!running)return;if(!t0)t0=ts;const f=Math.min(1,(ts-t0)/HOLD);sws[i].querySelector('.bar').style.width=(f*100)+'%';
  if(f>=1){t0=ts;show((i+1)%sws.length)}raf=requestAnimationFrame(tick)}
-function play(){if(reduce||running)return;running=true;t0=0;raf=requestAnimationFrame(tick)}
+function play(){if(running)return;running=true;t0=0;raf=requestAnimationFrame(tick)}
 function stop(){running=false;cancelAnimationFrame(raf);sws[i].querySelector('.bar').style.width='0'}
 sws.forEach((b,k)=>b.addEventListener('click',()=>{show(k);t0=0}));
 let vis=false;
