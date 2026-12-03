@@ -189,13 +189,13 @@ button{transition:opacity .2s}button:hover{opacity:.85}
 <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 52px); font-weight: 900; line-height: 1.2">책상에 맞는<br>네 가지 컬러</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #595757">사무실 가구와 노트북 옆에 자연스럽게 어울리는 차분한 톤으로 골랐습니다.</p>
 <div role="group" aria-label="컬러 선택" style="display: flex; flex-wrap: wrap; gap: 12px">
-<button type="button" class="sw" data-c="charcoal" data-n="차콜" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 10px; border: 1.5px solid #C9CACA; border-radius: 999px; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #231815; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 50%; background: #3B3A3C"></span>차콜</button>
-<button type="button" class="sw" data-c="brown" data-n="브라운" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 10px; border: 1.5px solid #C9CACA; border-radius: 999px; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #231815; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 50%; background: #7B5242"></span>브라운</button>
-<button type="button" class="sw" data-c="olive" data-n="올리브" aria-pressed="true" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 10px; border: 1.5px solid #231815; border-radius: 999px; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #231815; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 50%; background: #5D6A2C"></span>올리브</button>
-<button type="button" class="sw" data-c="navy" data-n="네이비" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 10px; border: 1.5px solid #C9CACA; border-radius: 999px; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #231815; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 50%; background: #4F6278"></span>네이비</button>
+<button type="button" class="sw" data-c="charcoal" data-n="차콜" aria-pressed="true" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 10px; border: 1.5px solid #231815; border-radius: 999px; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #231815; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 50%; background: #3B3A3C"></span>차콜<span class="bar" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: #EB6100"></span></button>
+<button type="button" class="sw" data-c="brown" data-n="브라운" aria-pressed="false" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 10px; border: 1.5px solid #C9CACA; border-radius: 999px; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #231815; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 50%; background: #7B5242"></span>브라운<span class="bar" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: #EB6100"></span></button>
+<button type="button" class="sw" data-c="olive" data-n="올리브" aria-pressed="false" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 10px; border: 1.5px solid #C9CACA; border-radius: 999px; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #231815; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 50%; background: #5D6A2C"></span>올리브<span class="bar" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: #EB6100"></span></button>
+<button type="button" class="sw" data-c="navy" data-n="네이비" aria-pressed="false" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 10px; border: 1.5px solid #C9CACA; border-radius: 999px; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #231815; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 50%; background: #4F6278"></span>네이비<span class="bar" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: #EB6100"></span></button>
 </div>
 </div>
-<img id="color-img" src="img/c-olive.jpg" alt="올리브 색 doroom" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #E4E5E8; transition: opacity .25s">
+<div id="color-stage" style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #E4E5E8"><img class="cimg" data-c="charcoal" src="img/c-charcoal.jpg" alt="차콜 색 doroom" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity .9s ease"><img class="cimg" data-c="brown" src="img/c-brown.jpg" alt="브라운 색 doroom" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease"><img class="cimg" data-c="olive" src="img/c-olive.jpg" alt="올리브 색 doroom" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease"><img class="cimg" data-c="navy" src="img/c-navy.jpg" alt="네이비 색 doroom" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease"></div>
 </div>
 </section>
 
@@ -366,12 +366,24 @@ if(reduce){frame(2.8)}else{
 }}
 }</script>
 <script>{
-const img=document.getElementById('color-img'),sws=document.querySelectorAll('.sw');
-for(const b of sws){b.addEventListener('click',()=>{
- for(const o of sws){const on=o===b;o.setAttribute('aria-pressed',on);o.style.borderColor=on?'#231815':'#C9CACA'}
- img.style.opacity=0;const n=new Image();n.onload=()=>{img.src=n.src;img.alt=b.dataset.n+' 색 doroom';img.style.opacity=1};n.src='img/c-'+b.dataset.c+'.jpg';
-})}
-for(const c of ['charcoal','brown','navy']){const i=new Image();i.src='img/c-'+c+'.jpg'}
-}</script>
+const stage=document.getElementById('color-stage');
+if(stage){
+const sws=[...document.querySelectorAll('.sw')],imgs=[...stage.querySelectorAll('.cimg')],HOLD=3200;
+let i=0,timer=0,t0=0,raf=0,running=false;
+let reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function show(k){i=k;const c=sws[k].dataset.c;
+ for(const b of sws){const on=b===sws[k];b.setAttribute('aria-pressed',on);b.style.borderColor=on?'#231815':'#C9CACA';b.querySelector('.bar').style.width='0'}
+ for(const im of imgs){const on=im.dataset.c===c;im.style.opacity=on?1:0;
+  if(!reduce){im.style.transition='opacity .9s ease, transform 4.2s ease-out';im.style.transform=on?'scale(1.06)':'scale(1)'}}}
+function tick(ts){if(!running)return;if(!t0)t0=ts;const f=Math.min(1,(ts-t0)/HOLD);sws[i].querySelector('.bar').style.width=(f*100)+'%';
+ if(f>=1){t0=ts;show((i+1)%sws.length)}raf=requestAnimationFrame(tick)}
+function play(){if(reduce||running)return;running=true;t0=0;raf=requestAnimationFrame(tick)}
+function stop(){running=false;cancelAnimationFrame(raf);sws[i].querySelector('.bar').style.width='0'}
+sws.forEach((b,k)=>b.addEventListener('click',()=>{show(k);t0=0}));
+let vis=false;
+try{new IntersectionObserver(es=>{for(const e of es){vis=e.isIntersecting;vis?play():stop()}},{threshold:.35}).observe(stage)}catch(e){play()}
+show(0);
+}}
+</script>
 </body>
 </html>
